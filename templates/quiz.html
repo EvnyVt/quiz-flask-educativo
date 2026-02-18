@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <h1>Responda as perguntas</h1>
+
+  <form method="POST">
+    {% for i in range(questions|length) %}
+    <p><strong>{{ questions[i].question }}</strong></p>
+
+    {% for option in questions[i].options %}
+    <label>
+      <input type="radio" name="question-{{ i }}" value="{{ option }}" required>
+      {{ option }}
+    </label><br>
+    {% endfor %}
+    <br>
+    {% endfor %}
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+
+</html>
